@@ -1,0 +1,1624 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BigStep — AI Systems, Production Software &amp; Dedicated Teams</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b73b7fa9e3d3cd41===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4CD7F6',
+        'on-primary': '#003640',
+        'primary-container': '#06B6D4',
+        'on-primary-container': '#001F26',
+        'secondary': '#A1CEDB',
+        'on-secondary': '#003640',
+        'secondary-container': '#1E4D58',
+        'on-secondary-container': '#BCEAF7',
+        'tertiary': '#FFB873',
+        'on-tertiary': '#4B2800',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#4CD7F6',
+        'on-success': '#003640',
+        'background': '#0E1416',
+        'on-background': '#DEE3E6',
+        'surface': '#0E1416',
+        'surface-container-lowest': '#090F11',
+        'surface-container-low': '#171D1E',
+        'surface-container': '#1B2122',
+        'surface-container-high': '#252B2D',
+        'surface-container-highest': '#303638',
+        'on-surface': '#DEE3E6',
+        'on-surface-variant': '#BCC9CD',
+        'outline': '#869397',
+        'outline-variant': '#3D494C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.12px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.64px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Geist+Mono:wght@400;500;600&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-40 bg-[#0B0E11]/95 backdrop-blur border-b border-[#262D35]">
+      <div class="max-w-7xl mx-auto px-lg h-16 flex items-center justify-between gap-lg">
+        <a href="#top" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+          <svg viewBox="0 0 28 24" class="w-7 h-6 shrink-0" fill="none" aria-hidden="true">
+            <path d="M2 5.5L10.5 2L19 5.5L10.5 9L2 5.5Z" fill="#38D6FF"></path>
+            <path d="M2 5.5V14.5L10.5 18V9L2 5.5Z" fill="#38D6FF" fill-opacity="0.7"></path>
+            <path d="M10.5 9V18L19 14.5V5.5L10.5 9Z" fill="#FFFFFF" fill-opacity="0.9"></path>
+            <path d="M9 14.5L17.5 11L26 14.5L17.5 18L9 14.5Z" fill="#38D6FF" fill-opacity="0.45"></path>
+            <path d="M17.5 18V22L26 18.5V14.5L17.5 18Z" fill="#38D6FF"></path>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md font-bold text-white lowercase tracking-tight">bigstep</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-xl">
+          <a href="#practices" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change">Services</a>
+          <a href="#outcomes" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change">Case Studies</a>
+          <a href="#sprints" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change">Fixed Sprints</a>
+          <a href="#methodology" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change">How We Work</a>
+          <a href="#faq" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-md">
+          <a href="#book" data-component-id="button-nav-ghost" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm rounded-full bg-[#13181F] text-white border border-[#262D35] px-lg py-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-[#38D6FF] hover:text-[#38D6FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+            <span data-design-text-token="label-lg">Book a Free Call</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. HERO SECTION (Asymmetric 65/35 Split) -->
+      <section class="relative overflow-hidden bg-[#0B0E11]" style="background-image: linear-gradient(to right, rgba(38, 45, 53, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(38, 45, 53, 0.35) 1px, transparent 1px); background-size: 64px 64px;">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0E11] via-[#0B0E11]/90 to-[#0B0E11]/60"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-lg pt-section pb-2xl flex flex-col gap-2xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
+            <!-- Left 65% Column -->
+            <div class="lg:col-span-8 flex flex-col gap-xl">
+              <div class="flex items-center gap-sm">
+                <!-- COMPONENT: badge-dot -->
+                <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Production engineering active" class="inline-block w-2 h-2 rounded-full bg-[#38D6FF] shadow-[0_0_10px_#38D6FF]"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#38D6FF] uppercase">180+ FULL-TIME ENGINEERS • ZERO FREELANCERS</span>
+              </div>
+
+              <div class="flex flex-col gap-lg">
+                <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg tracking-[-0.03em] text-[#F8FAFC] text-balance">
+                  Custom AI and software built to scale your business—without hiring headaches.
+                </h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-[#CBD5E1] max-w-[62ch] text-pretty">
+                  Our senior engineers plug directly into your team to build reliable AI tools, cloud apps, and custom software. You get clean, tested code—and a product that actually launches on time.
+                </p>
+              </div>
+
+              <div class="flex flex-col items-start gap-sm pt-xs">
+                <div class="flex flex-wrap items-center gap-md">
+                  <a href="#book" data-component-id="button-hero-primary" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm rounded-md bg-[#38D6FF] text-[#070B0E] px-lg py-md font-body text-label-lg font-semibold transition-colors duration-state-change ease-state-change hover:bg-[#5CE0FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+                    <span data-design-text-token="label-lg">Book a 15-Min Intro Call</span>
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_outward</span>
+                  </a>
+
+                  <a href="#sprints" data-component-id="button-hero-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm rounded-md bg-[#13181F] text-[#F8FAFC] border border-[#2A323D] px-lg py-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:border-[#38D6FF] hover:text-[#38D6FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+                    <span data-design-text-token="label-lg">See Fixed-Price Sprints</span>
+                  </a>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#94A3B8]">No tech jargon. No pushy sales pitch.</p>
+              </div>
+            </div>
+
+            <!-- Right 35% Column: Low-Opacity Technical Schematic / System Architecture Card -->
+            <div class="lg:col-span-4 relative">
+              <div aria-hidden="true" class="pointer-events-none absolute -inset-6 rounded-full opacity-80" style="background: radial-gradient(circle, rgba(56, 214, 255, 0.14) 0%, transparent 70%);"></div>
+              <div class="relative rounded-lg bg-[#11161D]/85 border border-[#262D35] p-lg flex flex-col gap-md backdrop-blur-sm">
+                <div class="flex items-center justify-between gap-sm pb-sm border-b border-[#262D35]">
+                  <span class="font-label text-label-sm text-[#38D6FF] uppercase tracking-wider">PRODUCTION AI PIPELINE</span>
+                  <span class="w-2 h-2 rounded-full bg-[#38D6FF]" aria-hidden="true"></span>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <div class="rounded-DEFAULT bg-[#0B0E11] border border-[#262D35] px-md py-sm flex items-center justify-between">
+                    <span class="font-body text-body-sm text-[#F8FAFC]">01 · Company Data &amp; Guardrails</span>
+                    <span class="font-label text-label-sm text-[#94A3B8]">VPC</span>
+                  </div>
+                  <div class="flex justify-center">
+                    <span class="w-px h-3 bg-[#38D6FF]/40" aria-hidden="true"></span>
+                  </div>
+                  <div class="rounded-DEFAULT bg-[#0B0E11] border border-[#38D6FF]/40 px-md py-sm flex items-center justify-between">
+                    <span class="font-body text-body-sm text-[#F8FAFC]">02 · Model Routing &amp; Evals</span>
+                    <span class="font-label text-label-sm text-[#38D6FF]">LIVE</span>
+                  </div>
+                  <div class="flex justify-center">
+                    <span class="w-px h-3 bg-[#38D6FF]/40" aria-hidden="true"></span>
+                  </div>
+                  <div class="rounded-DEFAULT bg-[#0B0E11] border border-[#262D35] px-md py-sm flex items-center justify-between">
+                    <span class="font-body text-body-sm text-[#F8FAFC]">03 · Automated QA &amp; Launch</span>
+                    <span class="font-label text-label-sm text-[#94A3B8]">100% OWNED</span>
+                  </div>
+                </div>
+
+                <div class="pt-sm border-t border-[#262D35] flex items-center justify-between font-label text-label-sm text-[#94A3B8] tabular-nums">
+                  <span>99.98% UPTIME</span>
+                  <span>SOC2 READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Monochrome Wordmark Trust Strip -->
+          <div class="pt-xl border-t border-[#262D35] flex flex-col md:flex-row md:items-center justify-between gap-lg">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase shrink-0">TRUSTED IN PRODUCTION BY</span>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-lg items-center flex-1 max-w-3xl text-white/65">
+              <span class="h-5 inline-flex items-center font-headline text-[17px] font-bold tracking-tight">Klarna.</span>
+              <span class="h-5 inline-flex items-center font-headline text-[16px] font-bold tracking-wider">JSW</span>
+              <span class="h-5 inline-flex items-center font-headline text-[16px] font-bold tracking-tight">VTS <span class="font-normal opacity-80 ml-1">Rise</span></span>
+              <span class="h-5 inline-flex items-center font-headline text-[16px] font-bold tracking-tight">InTech</span>
+              <span class="h-5 inline-flex items-center font-headline text-[16px] font-bold tracking-tight">UiPath</span>
+              <span class="h-5 inline-flex items-center font-headline text-[17px] font-semibold tracking-tight lowercase">agora</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. TELEMETRY STATS BAR -->
+      <section aria-label="Company Track Record" class="bg-[#0B0E11] border-t border-b border-[#262D35]">
+        <div class="max-w-7xl mx-auto px-lg">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#262D35] border-x border-[#262D35]">
+            <div class="p-lg flex flex-col items-start gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase tabular-nums">01 // TRACK RECORD</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-[#F8FAFC] tabular-nums">18+</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">years building software</span>
+            </div>
+            <div class="p-lg flex flex-col items-start gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase tabular-nums">02 // ENGINEERING</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-[#F8FAFC] tabular-nums">180+</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">full-time engineers</span>
+            </div>
+            <div class="p-lg flex flex-col items-start gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase tabular-nums">03 // SHIPPED</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-[#F8FAFC] tabular-nums">700+</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">products delivered</span>
+            </div>
+            <div class="p-lg flex flex-col items-start gap-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase tabular-nums">04 // RETENTION</span>
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-[#F8FAFC] tabular-nums">95%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">of clients stay with us</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WHAT WE DO (4-Column Connected Chevron Process) -->
+      <section id="practices" class="py-section bg-[#0B0E11] border-b border-[#1F2732]">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <!-- Centered Top Header -->
+          <div class="text-center max-w-2xl mx-auto flex flex-col items-center gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#38D6FF] uppercase">WHAT WE DO</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg tracking-[-0.025em] text-[#F8FAFC] text-balance">
+              Everything from idea to scale.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-[#CBD5E1] max-w-[60ch] text-pretty">
+              Custom AI, reliable apps, private cloud, and dedicated teams—under one roof.
+            </p>
+          </div>
+
+          <!-- 4 Connected Chevron Columns Side-by-Side -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+            <!-- Column 01: BUILD -->
+            <div class="flex flex-col gap-md">
+              <div class="relative bg-[#11161D] border border-[#1F2732] lg:border-0 rounded-lg lg:rounded-none py-md px-lg lg:pl-5 lg:pr-6 flex flex-col gap-xs lg:[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%)]">
+                <div aria-hidden="true" class="hidden lg:block absolute top-0 left-0 right-0 h-0.5 bg-[#38D6FF]/40"></div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center justify-center rounded-full bg-[#38D6FF] text-[#070B0E] px-sm py-0.5 font-label text-label-sm font-semibold tabular-nums">01</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">BUILD</span>
+                </div>
+                <h3 class="font-headline text-base font-semibold leading-snug text-[#F8FAFC]">Custom AI Tools</h3>
+              </div>
+
+              <div class="flex-1 rounded-lg bg-[#11161D] border border-[#1F2732] p-lg flex flex-col justify-between gap-lg relative overflow-hidden transition-colors duration-state-change hover:border-[#38D6FF]">
+                <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-px bg-[#38D6FF]/35"></div>
+                <ul class="divide-y divide-[#1F2732]">
+                  <li class="py-md first:pt-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">smart_toy</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Agentic Workflows &amp; Automation</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Multi-step AI agents &amp; task automation</span>
+                    </div>
+                  </li>
+                  <li class="py-md flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">AI Evals &amp; Guardrails</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Accuracy testing, safety &amp; hallucination checks</span>
+                    </div>
+                  </li>
+                  <li class="py-md last:pb-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">deployed_code</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Domain AI Products</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Custom copilots &amp; internal AI tools</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="pt-md border-t border-[#1F2732]">
+                  <a href="#sprints" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+                    <span data-design-text-token="label-lg">Explore AI Tools</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 02: RUN -->
+            <div class="flex flex-col gap-md">
+              <div class="relative bg-[#11161D] border border-[#1F2732] lg:border-0 rounded-lg lg:rounded-none py-md px-lg lg:pl-7 lg:pr-6 flex flex-col gap-xs lg:[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%,14px_50%)]">
+                <div aria-hidden="true" class="hidden lg:block absolute top-0 left-0 right-0 h-0.5 bg-[#38D6FF]/60"></div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center justify-center rounded-full bg-[#38D6FF] text-[#070B0E] px-sm py-0.5 font-label text-label-sm font-semibold tabular-nums">02</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">RUN</span>
+                </div>
+                <h3 class="font-headline text-base font-semibold leading-snug text-[#F8FAFC]">Cloud &amp; AI Infrastructure</h3>
+              </div>
+
+              <div class="flex-1 rounded-lg bg-[#11161D] border border-[#1F2732] p-lg flex flex-col justify-between gap-lg relative overflow-hidden transition-colors duration-state-change hover:border-[#38D6FF]">
+                <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-px bg-[#38D6FF]/35"></div>
+                <ul class="divide-y divide-[#1F2732]">
+                  <li class="py-md first:pt-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">cloud_lock</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Private Cloud &amp; VPC Setup</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Secure deployment on AWS, GCP &amp; hybrid</span>
+                    </div>
+                  </li>
+                  <li class="py-md flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">savings</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">LLMOps &amp; Cost Optimization</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Latency tuning, caching &amp; token control</span>
+                    </div>
+                  </li>
+                  <li class="py-md last:pb-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">manage_search</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Enterprise Data &amp; Search</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">RAG pipelines &amp; governed knowledge access</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="pt-md border-t border-[#1F2732]">
+                  <a href="#sprints" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+                    <span data-design-text-token="label-lg">Explore Cloud &amp; Infra</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 03: CORE -->
+            <div class="flex flex-col gap-md">
+              <div class="relative bg-[#11161D] border border-[#1F2732] lg:border-0 rounded-lg lg:rounded-none py-md px-lg lg:pl-7 lg:pr-6 flex flex-col gap-xs lg:[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%,14px_50%)]">
+                <div aria-hidden="true" class="hidden lg:block absolute top-0 left-0 right-0 h-0.5 bg-[#38D6FF]/80"></div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center justify-center rounded-full bg-[#38D6FF] text-[#070B0E] px-sm py-0.5 font-label text-label-sm font-semibold tabular-nums">03</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">CORE</span>
+                </div>
+                <h3 class="font-headline text-base font-semibold leading-snug text-[#F8FAFC]">Web, Mobile &amp; AI-Native SDLC</h3>
+              </div>
+
+              <div class="flex-1 rounded-lg bg-[#11161D] border border-[#1F2732] p-lg flex flex-col justify-between gap-lg relative overflow-hidden transition-colors duration-state-change hover:border-[#38D6FF]">
+                <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-px bg-[#38D6FF]/35"></div>
+                <ul class="divide-y divide-[#1F2732]">
+                  <li class="py-md first:pt-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">devices</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Custom Web &amp; Mobile Apps</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Production-grade full-stack engineering</span>
+                    </div>
+                  </li>
+                  <li class="py-md flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">rocket_launch</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">AI-Accelerated Delivery</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Faster release cycles with automated QA</span>
+                    </div>
+                  </li>
+                  <li class="py-md last:pb-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">design_services</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Product &amp; UX Engineering</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Clear, responsive interfaces built to ship</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="pt-md border-t border-[#1F2732]">
+                  <a href="#sprints" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+                    <span data-design-text-token="label-lg">Explore Software</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 04: SCALE -->
+            <div class="flex flex-col gap-md">
+              <div class="relative bg-[#11161D] border border-[#1F2732] lg:border-0 rounded-lg lg:rounded-none py-md px-lg lg:pl-7 lg:pr-6 flex flex-col gap-xs lg:[clip-path:polygon(0_0,calc(100%-14px)_0,100%_50%,calc(100%-14px)_100%,0_100%,14px_50%)]">
+                <div aria-hidden="true" class="hidden lg:block absolute top-0 left-0 right-0 h-0.5 bg-[#38D6FF]"></div>
+                <div class="flex items-center gap-sm">
+                  <span data-design-text-token="label-sm" class="inline-flex items-center justify-center rounded-full bg-[#38D6FF] text-[#070B0E] px-sm py-0.5 font-label text-label-sm font-semibold tabular-nums">04</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">SCALE</span>
+                </div>
+                <h3 class="font-headline text-base font-semibold leading-snug text-[#F8FAFC]">Dedicated Pods &amp; Enablement</h3>
+              </div>
+
+              <div class="flex-1 rounded-lg bg-[#11161D] border border-[#1F2732] p-lg flex flex-col justify-between gap-lg relative overflow-hidden transition-colors duration-state-change hover:border-[#38D6FF]">
+                <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-px bg-[#38D6FF]/35"></div>
+                <ul class="divide-y divide-[#1F2732]">
+                  <li class="py-md first:pt-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">groups</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Full-Time Engineering Pods</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Senior engineers &amp; FDEs embedded with you</span>
+                    </div>
+                  </li>
+                  <li class="py-md flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">school</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">Team Enablement &amp; Training</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Upskilling internal devs on AI &amp; cloud</span>
+                    </div>
+                  </li>
+                  <li class="py-md last:pb-0 flex items-start gap-sm">
+                    <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">shield</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-[#F8FAFC]">AI Governance &amp; Advisory</span>
+                      <span class="font-body text-xs text-[#CBD5E1]">Architecture reviews, security &amp; roadmap</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="pt-md border-t border-[#1F2732]">
+                  <a href="#sprints" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+                    <span data-design-text-token="label-lg">Explore Teams &amp; Advisory</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. REAL STORIES (6-Card 3x2 Case Studies Grid) -->
+      <section id="outcomes" class="py-section bg-[#0B0E11] border-b border-[#1F2732]">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-xl">
+          <!-- Top Header Row -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+            <div class="max-w-2xl flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#38D6FF] uppercase">REAL STORIES</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg tracking-[-0.025em] text-[#F8FAFC] text-balance">
+                Real projects. Measurable results.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-[#CBD5E1] text-pretty">
+                See how companies in the US, India, and New Zealand cut manual work.
+              </p>
+            </div>
+            <a href="#insights" data-component-id="button-secondary-compact" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm rounded-full bg-[#13181F] text-[#F8FAFC] border border-[#2A323D] px-lg py-sm font-body text-label-lg whitespace-nowrap transition-colors duration-state-change hover:border-[#38D6FF] hover:text-[#38D6FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] shrink-0">
+              <span data-design-text-token="label-lg">View All Case Studies</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Horizontal Filter Pill Row -->
+          <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter case studies by category">
+            <button type="button" data-case-filter="all" aria-pressed="true" class="rounded-full px-md py-1.5 font-body text-label-md font-semibold bg-[#38D6FF]/15 border border-[#38D6FF] text-[#F8FAFC] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              All (6)
+            </button>
+            <button type="button" data-case-filter="agents" aria-pressed="false" class="rounded-full px-md py-1.5 font-body text-label-md font-medium bg-[#11161D] border border-[#1F2732] text-[#CBD5E1] hover:border-[#38D6FF]/60 hover:text-[#F8FAFC] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              AI Agents &amp; Workflows
+            </button>
+            <button type="button" data-case-filter="data" aria-pressed="false" class="rounded-full px-md py-1.5 font-body text-label-md font-medium bg-[#11161D] border border-[#1F2732] text-[#CBD5E1] hover:border-[#38D6FF]/60 hover:text-[#F8FAFC] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              Data &amp; Document AI
+            </button>
+            <button type="button" data-case-filter="platform" aria-pressed="false" class="rounded-full px-md py-1.5 font-body text-label-md font-medium bg-[#11161D] border border-[#1F2732] text-[#CBD5E1] hover:border-[#38D6FF]/60 hover:text-[#F8FAFC] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              Enterprise Platforms
+            </button>
+          </div>
+
+          <!-- 3-Column x 2-Row Grid (6 Equal-Height Cards) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+            <!-- Card 1: REAL ESTATE • USA -->
+            <article data-case-category="data" class="relative group rounded-[12px] bg-[#11161D] border border-[#1F2732] p-xl flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#38D6FF]">
+              <div class="flex flex-col gap-lg">
+                <!-- Top UI Telemetry Preview -->
+                <div aria-hidden="true" class="rounded-lg bg-[#0B0E11] border border-[#1F2732] p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-xs">
+                      <span class="w-2 h-2 rounded-full bg-[#38D6FF]"></span>
+                      <span class="font-label text-label-sm text-[#CBD5E1]">Lease_Q4_Portfolio.pdf</span>
+                    </div>
+                    <span class="rounded-full bg-[#11161D] border border-[#1F2732] px-sm py-0.5 font-label text-label-sm text-[#38D6FF]">EXTRACTED</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-xs">
+                    <div class="h-6 rounded-sm bg-[#11161D] border border-[#1F2732] px-xs flex items-center">
+                      <div class="w-10 h-1.5 rounded-full bg-[#38D6FF]/65"></div>
+                    </div>
+                    <div class="h-6 rounded-sm bg-[#11161D] border border-[#1F2732] px-xs flex items-center">
+                      <div class="w-12 h-1.5 rounded-full bg-[#2A323D]"></div>
+                    </div>
+                    <div class="h-6 rounded-sm bg-[#11161D] border border-[#1F2732] px-xs flex items-center">
+                      <div class="w-8 h-1.5 rounded-full bg-[#38D6FF]/45"></div>
+                    </div>
+                  </div>
+                  <div class="flex justify-end">
+                    <span class="rounded px-2 py-0.5 bg-[#11161D] border border-[#1F2732] font-label text-[11px] tracking-wider text-[#38D6FF] uppercase">DOCUMENT AI</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">REAL ESTATE • USA</span>
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <span class="font-headline text-[36px] leading-[1.1] font-bold text-[#38D6FF] tabular-nums">80%</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Less manual data entry</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">Automated Lease &amp; Document Hub</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">
+                    Pulls structured data from property leases and syncs connected systems automatically.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-[#1F2732]">
+                <a href="#insights" aria-label="Read Case Study: Automated Lease &amp; Document Hub" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] group-hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm after:absolute after:inset-0">
+                  <span data-design-text-token="label-lg">Read Case Study</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 2: CONSTRUCTION • INDIA -->
+            <article data-case-category="data" class="relative group rounded-[12px] bg-[#11161D] border border-[#1F2732] p-xl flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#38D6FF]">
+              <div class="flex flex-col gap-lg">
+                <!-- Top UI Telemetry Preview -->
+                <div aria-hidden="true" class="rounded-lg bg-[#0B0E11] border border-[#1F2732] p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-[#CBD5E1]">Floorplan_CAD_02</span>
+                    <span class="rounded-full bg-[#11161D] border border-[#1F2732] px-sm py-0.5 font-label text-label-sm text-[#38D6FF]">QUOTED</span>
+                  </div>
+                  <div class="flex items-end gap-xs h-6">
+                    <div class="flex-1 h-3 rounded-sm bg-[#11161D] border border-[#1F2732]"></div>
+                    <div class="flex-1 h-5 rounded-sm bg-[#38D6FF]/30 border border-[#38D6FF]/50"></div>
+                    <div class="flex-1 h-6 rounded-sm bg-[#38D6FF]/50 border border-[#38D6FF]"></div>
+                    <div class="flex-1 h-4 rounded-sm bg-[#11161D] border border-[#1F2732]"></div>
+                  </div>
+                  <div class="flex justify-end">
+                    <span class="rounded px-2 py-0.5 bg-[#11161D] border border-[#1F2732] font-label text-[11px] tracking-wider text-[#38D6FF] uppercase">VISION + RAG</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">CONSTRUCTION • INDIA</span>
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <span class="font-headline text-[36px] leading-[1.1] font-bold text-[#38D6FF] tabular-nums">3x</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Faster project estimates</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">JSW BuildAssist</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">
+                    Turns homeowner floor plans into instant material lists and location-specific cost quotes.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-[#1F2732]">
+                <a href="#insights" aria-label="Read Case Study: JSW BuildAssist" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] group-hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm after:absolute after:inset-0">
+                  <span data-design-text-token="label-lg">Read Case Study</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 3: PROPTECH • USA -->
+            <article data-case-category="platform" class="relative group rounded-[12px] bg-[#11161D] border border-[#1F2732] p-xl flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#38D6FF]">
+              <div class="flex flex-col gap-lg">
+                <!-- Top UI Telemetry Preview -->
+                <div aria-hidden="true" class="rounded-lg bg-[#0B0E11] border border-[#1F2732] p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-[#CBD5E1]">300M+ Sq. Ft. Live</span>
+                    <span class="rounded-full bg-[#11161D] border border-[#1F2732] px-sm py-0.5 font-label text-label-sm text-[#38D6FF]">ACTIVE</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-xs">
+                    <div class="h-6 rounded-sm bg-[#11161D] border border-[#1F2732] px-xs flex items-center justify-between">
+                      <span class="w-8 h-1.5 rounded-full bg-[#38D6FF]/70"></span>
+                      <span class="w-2 h-2 rounded-full bg-[#38D6FF]"></span>
+                    </div>
+                    <div class="h-6 rounded-sm bg-[#11161D] border border-[#1F2732] px-xs flex items-center justify-between">
+                      <span class="w-10 h-1.5 rounded-full bg-[#2A323D]"></span>
+                      <span class="w-2 h-2 rounded-full bg-[#38D6FF]/50"></span>
+                    </div>
+                  </div>
+                  <div class="flex justify-end">
+                    <span class="rounded px-2 py-0.5 bg-[#11161D] border border-[#1F2732] font-label text-[11px] tracking-wider text-[#38D6FF] uppercase">ENTERPRISE APP</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">PROPTECH • USA</span>
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <span class="font-headline text-[36px] leading-[1.1] font-bold text-[#38D6FF] tabular-nums">92%</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Daily tenant adoption</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">VTS Rise Tenant Platform</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">
+                    Connects building access, tenant operations, and workplace experiences in one platform.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-[#1F2732]">
+                <a href="#insights" aria-label="Read Case Study: VTS Rise Tenant Platform" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] group-hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm after:absolute after:inset-0">
+                  <span data-design-text-token="label-lg">Read Case Study</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 4: MARKETING • INDIA -->
+            <article data-case-category="agents" class="relative group rounded-[12px] bg-[#11161D] border border-[#1F2732] p-xl flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#38D6FF]">
+              <div class="flex flex-col gap-lg">
+                <!-- Top UI Telemetry Preview -->
+                <div aria-hidden="true" class="rounded-lg bg-[#0B0E11] border border-[#1F2732] p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-[#CBD5E1]">Creator Match Sync</span>
+                    <span class="rounded-full bg-[#11161D] border border-[#1F2732] px-sm py-0.5 font-label text-label-sm text-[#38D6FF]">WHATSAPP</span>
+                  </div>
+                  <div class="flex items-center gap-xs h-6">
+                    <div class="w-6 h-6 rounded-full bg-[#38D6FF]/20 border border-[#38D6FF]/50"></div>
+                    <div class="flex-1 h-2 rounded-full bg-[#11161D] border border-[#1F2732] overflow-hidden">
+                      <div class="w-4/5 h-full bg-[#38D6FF]"></div>
+                    </div>
+                  </div>
+                  <div class="flex justify-end">
+                    <span class="rounded px-2 py-0.5 bg-[#11161D] border border-[#1F2732] font-label text-[11px] tracking-wider text-[#38D6FF] uppercase">7-AGENT LANGGRAPH</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">MARKETING • INDIA</span>
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <span class="font-headline text-[36px] leading-[1.1] font-bold text-[#38D6FF] tabular-nums">5x</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Faster campaign setup</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">WondrAgents Campaign Hub</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">
+                    Automates creator discovery, multi-agent matching, and WhatsApp campaign workflows.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-[#1F2732]">
+                <a href="#insights" aria-label="Read Case Study: WondrAgents Campaign Hub" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] group-hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm after:absolute after:inset-0">
+                  <span data-design-text-token="label-lg">Read Case Study</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 5: ADVERTISING • INDIA -->
+            <article data-case-category="agents" class="relative group rounded-[12px] bg-[#11161D] border border-[#1F2732] p-xl flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#38D6FF]">
+              <div class="flex flex-col gap-lg">
+                <!-- Top UI Telemetry Preview -->
+                <div aria-hidden="true" class="rounded-lg bg-[#0B0E11] border border-[#1F2732] p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-[#CBD5E1]">Approval Queue</span>
+                    <span class="rounded-full bg-[#11161D] border border-[#1F2732] px-sm py-0.5 font-label text-label-sm text-[#38D6FF]">APPROVED</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-xs h-6">
+                    <div class="rounded-sm bg-[#38D6FF]/25 border border-[#38D6FF]/40"></div>
+                    <div class="rounded-sm bg-[#38D6FF]/45 border border-[#38D6FF]/60"></div>
+                    <div class="rounded-sm bg-[#11161D] border border-[#1F2732]"></div>
+                  </div>
+                  <div class="flex justify-end">
+                    <span class="rounded px-2 py-0.5 bg-[#11161D] border border-[#1F2732] font-label text-[11px] tracking-wider text-[#38D6FF] uppercase">AGENTIC OPS</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">ADVERTISING • INDIA</span>
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <span class="font-headline text-[36px] leading-[1.1] font-bold text-[#38D6FF] tabular-nums">65%</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Less manual review time</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">Agency Workflow Automation</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">
+                    Replaces rigid rule-based spreadsheets with AI agents that handle subjective campaign approvals.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-[#1F2732]">
+                <a href="#insights" aria-label="Read Case Study: Agency Workflow Automation" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] group-hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm after:absolute after:inset-0">
+                  <span data-design-text-token="label-lg">Read Case Study</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 6: ADTECH • NEW ZEALAND -->
+            <article data-case-category="agents" class="relative group rounded-[12px] bg-[#11161D] border border-[#1F2732] p-xl flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#38D6FF]">
+              <div class="flex flex-col gap-lg">
+                <!-- Top UI Telemetry Preview -->
+                <div aria-hidden="true" class="rounded-lg bg-[#0B0E11] border border-[#1F2732] p-md flex flex-col gap-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-[#CBD5E1]">Audience Builder</span>
+                    <span class="rounded-full bg-[#11161D] border border-[#1F2732] px-sm py-0.5 font-label text-label-sm text-[#38D6FF]">LIVE</span>
+                  </div>
+                  <div class="h-6 rounded-sm bg-[#11161D] border border-[#38D6FF]/50 px-sm flex items-center justify-between">
+                    <span class="w-24 h-1.5 rounded-full bg-[#38D6FF]/70"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#38D6FF]"></span>
+                  </div>
+                  <div class="flex justify-end">
+                    <span class="rounded px-2 py-0.5 bg-[#11161D] border border-[#1F2732] font-label text-[11px] tracking-wider text-[#38D6FF] uppercase">5-STEP LANGGRAPH</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">ADTECH • NEW ZEALAND</span>
+                  <div class="flex items-center gap-sm flex-wrap">
+                    <span class="font-headline text-[36px] leading-[1.1] font-bold text-[#38D6FF] tabular-nums">&lt; 2 sec</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Live ad targeting</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">Smart Ad Targeting Assistant</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">
+                    Combines a 5-step LangGraph pipeline with conversational AI to launch real-time audiences.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-md border-t border-[#1F2732]">
+                <a href="#insights" aria-label="Read Case Study: Smart Ad Targeting Assistant" class="inline-flex items-center gap-xs font-body text-label-lg text-[#38D6FF] group-hover:text-white transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm after:absolute after:inset-0">
+                  <span data-design-text-token="label-lg">Read Case Study</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function () {
+          var filterButtons = document.querySelectorAll('[data-case-filter]');
+          var cards = document.querySelectorAll('[data-case-category]');
+          filterButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var selected = btn.getAttribute('data-case-filter');
+              filterButtons.forEach(function (b) {
+                var isActive = b === btn;
+                b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                b.classList.toggle('bg-[#38D6FF]/15', isActive);
+                b.classList.toggle('border-[#38D6FF]', isActive);
+                b.classList.toggle('text-[#F8FAFC]', isActive);
+                b.classList.toggle('font-semibold', isActive);
+                b.classList.toggle('bg-[#11161D]', !isActive);
+                b.classList.toggle('border-[#1F2732]', !isActive);
+                b.classList.toggle('text-[#CBD5E1]', !isActive);
+                b.classList.toggle('font-medium', !isActive);
+              });
+              cards.forEach(function (card) {
+                var cat = card.getAttribute('data-case-category');
+                card.style.display = selected === 'all' || cat === selected ? '' : 'none';
+              });
+            });
+          });
+        })();
+      </script>
+
+      <!-- 4. WHAT SETS BIGSTEP APART (Unified Dark Comparison) -->
+      <section class="relative overflow-hidden py-section bg-[#0B0E11] border-b border-[#1F2732]">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,214,255,0.06),transparent_65%)]"></div>
+        <div class="relative max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-[#38D6FF] uppercase">WHY WORK WITH BIGSTEP</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg tracking-[-0.025em] text-[#F8FAFC] text-balance">
+              A dedicated product team, not a slow outsourcing agency
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg items-stretch">
+            <!-- BigStep Column -->
+            <div class="relative overflow-hidden rounded-xl bg-[#11161D] border border-[#1E495C] p-xl flex flex-col gap-lg">
+              <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#38D6FF]/75 to-transparent"></div>
+              <div class="flex items-center justify-between pb-md border-b border-[#1F2732]">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[#38D6FF]" aria-hidden="true">verified</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-[#F8FAFC]">BigStep Team</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#38D6FF] uppercase">180+ FULL-TIME BUILDERS</span>
+              </div>
+              <ul class="flex flex-col gap-md">
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#F8FAFC]">Real progress in week one</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Senior builders join your Slack and start shipping working features from day one—no months of prep.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#F8FAFC]">Tested AI you can trust</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Every AI feature is checked for accuracy and safety before launch so it never gives bad answers.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#F8FAFC]">Clear pricing &amp; weekly demos</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Upfront pricing, clear deliverables, and live working demos every single week.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#38D6FF] text-body-lg shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#F8FAFC]">You own 100% of your software</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Every line of code and cloud account stays in your name with zero vendor lock-in.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Traditional Agencies Column -->
+            <div class="rounded-xl bg-[#10141A] border border-[#1F2732] p-xl flex flex-col gap-lg">
+              <div class="flex items-center justify-between pb-md border-b border-[#1F2732]">
+                <div class="flex items-center gap-sm">
+                  <span class="material-symbols-outlined text-[#94A3B8]" aria-hidden="true">remove_circle_outline</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-[#E2E8F0]">Traditional Agencies</h3>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase">TYPICAL OUTSOURCING</span>
+              </div>
+              <ul class="flex flex-col gap-md">
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#94A3B8] text-body-lg shrink-0 mt-0.5" aria-hidden="true">close</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#E2E8F0]">Weeks of slide decks before building</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#94A3B8]">Long, expensive planning phases before you ever see a working screen.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#94A3B8] text-body-lg shrink-0 mt-0.5" aria-hidden="true">close</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#E2E8F0]">Fragile demos that break in real life</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#94A3B8]">Quick prototypes that fail or make mistakes once real customers use them.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#94A3B8] text-body-lg shrink-0 mt-0.5" aria-hidden="true">close</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#E2E8F0]">Surprise hourly bills &amp; delays</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#94A3B8]">Unpredictable costs with junior contractors swapped in after the sales call.</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-md">
+                  <span class="material-symbols-outlined text-[#94A3B8] text-body-lg shrink-0 mt-0.5" aria-hidden="true">close</span>
+                  <div class="flex flex-col gap-0.5">
+                    <div data-design-text-token="title-md" class="font-title text-title-md font-semibold text-[#E2E8F0]">Locked into their system</div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#94A3B8]">Messy handovers and hidden dependencies that trap you with the vendor.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Horizontal Proof Bar & Primary CTA -->
+          <div class="flex flex-col items-center gap-lg pt-sm">
+            <div class="w-full max-w-3xl rounded-xl bg-[#11161D]/80 border border-[#1F2732] px-lg py-md flex flex-col sm:flex-row items-center justify-center gap-md text-center sm:text-left">
+              <span class="inline-flex items-center gap-xs rounded-full bg-[#38D6FF]/10 border border-[#38D6FF]/30 px-sm py-1 font-label text-label-sm text-[#38D6FF] uppercase shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#38D6FF]" aria-hidden="true"></span>
+                HOW WE BUILD
+              </span>
+              <p class="font-body text-body-sm text-[#94A3B8]">
+                “The methodology we sell is the one we use on ourselves — 180+ engineers across product, AI, and cloud.”
+              </p>
+            </div>
+
+            <a href="#book" data-component-id="button-with-icon-lg" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm rounded-full bg-[#38D6FF] text-[#070B0E] font-semibold px-xl py-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-[#5CE1FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0E11]">
+              <span data-design-text-token="label-lg">Book a Free 30-Min Roadmap Call</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CLEAR PRICING & PACKAGES (Light-Mode Band) -->
+      <section id="sprints" class="py-section bg-[#F8FAFC] text-[#0F172A] border-b border-[#E2E8F0]">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <!-- Top Header Row -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+            <div class="max-w-2xl flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-[#0369A1] uppercase">FIXED-SCOPE PROGRAMMES</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg tracking-[-0.025em] text-[#0F172A] text-balance">
+                Fixed prices. Zero surprises.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-[#475569] text-pretty">
+                Every package has a fixed timeline, clear price, and full code ownership.
+              </p>
+            </div>
+            <a href="#book" class="inline-flex items-center justify-center gap-sm rounded-full bg-white border border-[#CBD5E1] text-[#0F172A] px-lg py-sm font-body text-label-lg whitespace-nowrap transition-colors duration-state-change hover:border-[#0369A1] hover:text-[#0369A1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] shrink-0">
+              <span data-design-text-token="label-lg">View All Packages</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- 4 Equal-Width Cards Side-by-Side -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <!-- Card 01: Featured Dark Card (#0B0E11) -->
+            <article data-component-id="card-action-featured" data-component-type="card" data-component-variant="action" class="rounded-xl bg-[#0B0E11] border border-[#1F2732] p-lg flex flex-col justify-between gap-lg text-white shadow-lg">
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#38D6FF] tabular-nums">01</span>
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-base font-semibold leading-snug text-white">Free Reliability &amp; Roadmap Session</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">60-Min Diagnostic &amp; Action Plan</p>
+                </div>
+                <div class="pt-xs">
+                  <div data-design-text-token="headline-lg" class="font-headline text-headline-lg font-bold text-[#38D6FF] tabular-nums">Free</div>
+                  <div class="inline-flex items-center gap-xs font-body text-body-sm text-[#CBD5E1] mt-xs whitespace-nowrap">
+                    <span class="material-symbols-outlined text-body-md text-[#38D6FF]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm">60 minutes</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] pt-xs text-pretty">
+                  Leave with a scored gap check and 3 clear engineering next steps in writing.
+                </p>
+              </div>
+              <footer class="pt-md border-t border-white/15">
+                <a href="#book" aria-label="Book Free Call: Free Reliability &amp; Roadmap Session" class="group w-full inline-flex items-center justify-between font-body text-label-lg text-white hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+                  <span data-design-text-token="label-lg">Book Free Call</span>
+                  <span class="w-8 h-8 rounded-full bg-[#38D6FF] text-[#070B0E] inline-flex items-center justify-center group-hover:bg-[#5CE1FF] transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 02: Clean White Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-white border border-[#E2E8F0] p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#0369A1]">
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#0369A1] tabular-nums">02</span>
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-base font-semibold leading-snug text-[#0F172A]">AI Reliability &amp; Health Audit</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#475569]">Speed, Evals, Cost &amp; Accuracy</p>
+                </div>
+                <div class="pt-xs">
+                  <div data-design-text-token="headline-md" class="font-headline text-headline-md text-[#0F172A] tabular-nums whitespace-nowrap">$18K–$30K</div>
+                  <div class="inline-flex items-center gap-xs font-body text-body-sm text-[#475569] mt-xs whitespace-nowrap">
+                    <span class="material-symbols-outlined text-body-md text-[#0369A1]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm">2 weeks</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#475569] pt-xs text-pretty">
+                  Audit live AI/app bottlenecks, accuracy gaps, and cloud spend with a prioritized fix plan.
+                </p>
+              </div>
+              <footer class="pt-md border-t border-[#E2E8F0]">
+                <a href="#book" aria-label="See Deliverables: AI Reliability &amp; Health Audit" class="group w-full inline-flex items-center justify-between font-body text-label-lg text-[#0F172A] hover:text-[#0369A1] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] rounded-sm">
+                  <span data-design-text-token="label-lg">See Deliverables</span>
+                  <span class="w-8 h-8 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] inline-flex items-center justify-center group-hover:bg-[#0B0E11] group-hover:border-[#0B0E11] group-hover:text-[#38D6FF] transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 03: Clean White Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-white border border-[#E2E8F0] p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#0369A1]">
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#0369A1] tabular-nums">03</span>
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-base font-semibold leading-snug text-[#0F172A]">AI Feature or Agent Sprint</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#475569]">Production Build &amp; Evals</p>
+                </div>
+                <div class="pt-xs">
+                  <div data-design-text-token="headline-md" class="font-headline text-headline-md text-[#0F172A] tabular-nums whitespace-nowrap">$20K–$35K</div>
+                  <div class="inline-flex items-center gap-xs font-body text-body-sm text-[#475569] mt-xs whitespace-nowrap">
+                    <span class="material-symbols-outlined text-body-md text-[#0369A1]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm">3 weeks</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#475569] pt-xs text-pretty">
+                  Ship one tested AI feature or workflow into staging/production with eval baselines.
+                </p>
+              </div>
+              <footer class="pt-md border-t border-[#E2E8F0]">
+                <a href="#book" aria-label="See Deliverables: AI Feature or Agent Sprint" class="group w-full inline-flex items-center justify-between font-body text-label-lg text-[#0F172A] hover:text-[#0369A1] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] rounded-sm">
+                  <span data-design-text-token="label-lg">See Deliverables</span>
+                  <span class="w-8 h-8 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] inline-flex items-center justify-center group-hover:bg-[#0B0E11] group-hover:border-[#0B0E11] group-hover:text-[#38D6FF] transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 04: Clean White Card -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-white border border-[#E2E8F0] p-lg flex flex-col justify-between gap-lg transition-colors duration-state-change hover:border-[#0369A1]">
+              <div class="flex flex-col gap-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-[#0369A1] tabular-nums">04</span>
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-headline text-base font-semibold leading-snug text-[#0F172A]">Eval Harness &amp; Cloud Security</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#475569]">Reliability &amp; Private Deployment</p>
+                </div>
+                <div class="pt-xs">
+                  <div data-design-text-token="headline-md" class="font-headline text-headline-md text-[#0F172A] tabular-nums whitespace-nowrap">$35K–$55K</div>
+                  <div class="inline-flex items-center gap-xs font-body text-body-sm text-[#475569] mt-xs whitespace-nowrap">
+                    <span class="material-symbols-outlined text-body-md text-[#0369A1]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="body-sm">4 weeks</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#475569] pt-xs text-pretty">
+                  Put automated AI evals in CI and deploy with private cloud controls and full repo ownership.
+                </p>
+              </div>
+              <footer class="pt-md border-t border-[#E2E8F0]">
+                <a href="#book" aria-label="See Deliverables: Eval Harness &amp; Cloud Security" class="group w-full inline-flex items-center justify-between font-body text-label-lg text-[#0F172A] hover:text-[#0369A1] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0369A1] rounded-sm">
+                  <span data-design-text-token="label-lg">See Deliverables</span>
+                  <span class="w-8 h-8 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] inline-flex items-center justify-center group-hover:bg-[#0B0E11] group-hover:border-[#0B0E11] group-hover:text-[#38D6FF] transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HOW WE WORK TOGETHER & DEDICATED IN-HOUSE TEAM -->
+      <section id="methodology" class="py-section bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <div class="max-w-2xl flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">HOW WE WORK TOGETHER</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              From your first call to a live product—in 4 simple steps
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col gap-md transition-colors duration-state-change hover:border-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">STEP 01</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Free 30-Min Roadmap Call</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Share your goal or messy workflow. Walk away with a clear timeline, fixed price, and step-by-step plan.
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col gap-md transition-colors duration-state-change hover:border-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">STEP 02</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Senior Team Starts Week 1</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Experienced builders join your Slack and set up your project directly inside your own company accounts.
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col gap-md transition-colors duration-state-change hover:border-primary">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">STEP 03</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Live Demos Every Week</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                See real working software every week, share feedback early, and rely on built-in accuracy testing.
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-surface-container border border-primary p-lg flex flex-col gap-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">STEP 04</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Safe Launch &amp; Full Ownership</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                We launch smoothly, train your team, and hand over 100% of your code and cloud accounts with zero lock-in.
+              </p>
+            </div>
+          </div>
+
+          <!-- 180+ Full-Time Builders Split -->
+          <div class="rounded-xl bg-surface-container-low border border-outline-variant overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-6 p-xl flex flex-col gap-lg">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">DEDICATED IN-HOUSE TEAM</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+                180+ full-time builders, zero freelancers
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Our teams work side-by-side in dedicated offices across Gurugram, Bengaluru, and Austin—giving you real-time overlap, reliable communication, and long-term support.
+              </p>
+              <div class="grid grid-cols-3 gap-md pt-md border-t border-outline-variant">
+                <div>
+                  <div data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">180+</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Full-time staff</div>
+                </div>
+                <div>
+                  <div data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">0%</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Subcontractors</div>
+                </div>
+                <div>
+                  <div data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">4.2 yrs</div>
+                  <div data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Avg. team tenure</div>
+                </div>
+              </div>
+              <div>
+                <a href="#book" class="inline-flex items-center gap-xs font-body text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Meet Our Leadership Team</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+            <div class="lg:col-span-6 h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9hGTjjS5lYo_gW8E8j0H4NQvCGp552eIT24NYl_s35Bw9jhP2TnBY6CwI4oLNNG5YYOmsCJyym4MlkIxQiVmM6RykxzuiBnLUqVZwlK4NN0Z1mKWhJukJEf8wuLS5MQzma_Lb8LW1tXcmZo_Zf_ighmRKns7Iu2ymRrYQS1ogYiRchottNVcBVKv6ed83i3tHFhZFCjhJTdIptSWS63D6PGjM6cgpbuqQAxxQ1hqJJu8US4y-zEvCEC5ZW7Q" alt="BigStep full-time software engineers collaborating in a modern engineering hub" class="w-full h-80 lg:h-full object-cover" data-stitch-original-src="caa689ca91f663cd===../../images/team_engineers_group.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TRUSTED PLATFORMS & SECURITY -->
+      <section class="py-section bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+            <div class="max-w-2xl flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">ENTERPRISE AI SECURITY &amp; CLOUD STACK</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Built on trusted technology—installed safely in your own cloud
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">
+              We connect leading AI models directly to your existing business tools and cloud accounts, keeping your company data private.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col gap-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">LEADING AI MODELS</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                We choose the best AI model for your budget and task—never locking you into one provider.
+              </p>
+              <div class="flex flex-wrap gap-sm pt-xs">
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Anthropic Claude</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">OpenAI</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Google Gemini</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Custom AI Workflows</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col gap-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">YOUR PRIVATE CLOUD</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Everything runs inside your own company cloud account so your data stays private and secure.
+              </p>
+              <div class="flex flex-wrap gap-sm pt-xs">
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Amazon AWS</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Google Cloud</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Microsoft Azure</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Private Cloud Setup</span>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col gap-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">DATA &amp; ACCURACY CHECKS</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Connects safely to your company files and tools with 24/7 speed and accuracy monitoring.
+              </p>
+              <div class="flex flex-wrap gap-sm pt-xs">
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Company File Search</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Accuracy Guardrails</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">Slack &amp; Email Sync</span>
+                <span class="rounded-full bg-surface-container-high border border-outline-variant px-md py-xs font-label text-label-md text-on-surface">24/7 Speed Monitoring</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PRACTICAL GUIDES & INSIGHTS -->
+      <section id="insights" class="py-section bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+            <div class="max-w-2xl flex flex-col gap-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">PRACTICAL GUIDES &amp; INSIGHTS</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+                Real-world lessons on building AI and software that pays off
+              </h2>
+            </div>
+            <a href="#insights" class="inline-flex items-center gap-xs font-body text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Read All Guides</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+            <!-- Left Large Featured Card -->
+            <a href="#insights" data-component-id="card-interactive-featured" data-component-type="card" data-component-variant="interactive" class="lg:col-span-7 group overflow-hidden rounded-lg bg-surface-container-low border border-outline-variant flex flex-col justify-between transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkYBnpWVg4WgdDiTapZCJwELb7sdbYeNLYpU-dTPZ4SyH82uq6MFYUunNUQJ36crTcHIsYLkCwyOScypCxWeOFhoHPVAwvpjrJ-I0iWF4F7MZlW1Hm5IZygcszRws3r8gK0qGkRxTFquLamMN4AMaVuXPmm-9PWaKVYsyorVZECbsMTxkJDnf7rgCtFuam8Kexa7ElYoSPTyPZYy0o3_2dPw2_LbAcuYmejaEfCb56kpt3w-5a0tqBGL_ORkJlM8rK" alt="Minimalist editorial photo of a dark laptop displaying a clean analytics dashboard on a dark desk" class="w-full h-64 object-cover" data-stitch-original-src="4e6fdac234f74d56===../../images/insight_laptop_analytics.jpg">
+              <div class="p-xl flex flex-col gap-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">AI STRATEGY • 6 MIN READ</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                  How to stop AI tools from making costly mistakes in front of customers
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Simple safety checks and testing habits that turn rough AI prototypes into reliable business tools your team can trust.
+                </p>
+              </div>
+            </a>
+
+            <!-- Right Stacked Cards -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-lg">
+              <a href="#insights" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg flex items-center gap-lg transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBchAIbW087LDiHdezMkN-loT8v2plv5vW6ac_2WR2n7JpFFTBQu01RbjYo5_tSSa7b5asHkQlJ23zHsLXeC6E_Yb1YNZRsJWmVS8DbpK75q6zW6kg4MJ_De4OpM53g2vzn1PcB6z1rL8oCzQKZhXzEAMr3H76i4GA-z1jlKMCZM-6VT9U5Bmu8mud06AYX4vYz_wLMWHMy51Pgx8_E4N45Ocf4G-s8Fvb3EWzXybf1TYkuFnveYPHCCQty3bb8rHgZ" alt="Dark-mode modern cloud and server operations corridor" class="w-28 h-24 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="14d526cdac6a08a8===../../images/insight_office_corridor.jpg">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">SECURITY &amp; CLOUD</span>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Keeping your company data private when using AI—without slowing down
+                  </h3>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 min read • Security Team</span>
+                </div>
+              </a>
+
+              <a href="#insights" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg flex flex-col justify-between gap-md flex-1 transition-colors duration-state-change hover:border-primary hover:bg-surface-container">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">TEAM &amp; BUDGET</span>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Dedicated product teams vs. freelancers: What actually ships faster?
+                  </h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                    Real delivery data from 40+ business software launches—comparing timelines, quality, and total cost.
+                  </p>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">4 min read • Delivery Insights</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. COMMON QUESTIONS FAQ (Accordion Group) -->
+      <section id="faq" class="py-section bg-surface border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto px-lg grid grid-cols-1 lg:grid-cols-12 gap-2xl">
+          <div class="lg:col-span-5 lg:sticky lg:top-24 self-start flex flex-col gap-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">AI &amp; SOFTWARE DEVELOPMENT FAQ</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Clear answers before you start
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Straightforward answers on project speed, code ownership, data privacy, AI accuracy, and ongoing support.
+            </p>
+            <div class="pt-xs">
+              <a href="#book" class="inline-flex items-center gap-xs font-body text-label-lg text-primary hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Have another question? Ask our team</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <!-- COMPONENT: accordion-group -->
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-md">
+              <details name="faq-group" open class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg transition-colors duration-state-change ease-state-change open:border-primary open:bg-surface-container">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How fast will we see real progress?</span>
+                  <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-state-change group-open:rotate-180 group-open:text-primary" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-md mt-md border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Within 5 business days of kickoff, our senior engineers join your workspace and deliver your first working features directly inside your own company accounts.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg transition-colors duration-state-change ease-state-change open:border-primary open:bg-surface-container">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Who owns the software, AI models, and code we pay for?</span>
+                  <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-state-change group-open:rotate-180 group-open:text-primary" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-md mt-md border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    You retain 100% ownership of all source code, custom AI setups, and cloud accounts from day one—with zero vendor lock-in.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg transition-colors duration-state-change ease-state-change open:border-primary open:bg-surface-container">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Can everything run privately inside our own cloud account?</span>
+                  <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-state-change group-open:rotate-180 group-open:text-primary" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-md mt-md border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Yes. Everything runs inside your own AWS, Google Cloud, or Microsoft Azure account so your company data stays private and secure.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg transition-colors duration-state-change ease-state-change open:border-primary open:bg-surface-container">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">How do you stop AI tools from making mistakes?</span>
+                  <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-state-change group-open:rotate-180 group-open:text-primary" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-md mt-md border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    We build automated accuracy checks, strict safety guardrails, and human review steps into every workflow before launch.
+                  </p>
+                </div>
+              </details>
+
+              <details name="faq-group" class="group rounded-lg bg-surface-container-low border border-outline-variant p-lg transition-colors duration-state-change ease-state-change open:border-primary open:bg-surface-container">
+                <summary class="flex items-center justify-between gap-md cursor-pointer list-none">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">What happens after our first project launches?</span>
+                  <span class="material-symbols-outlined text-on-surface-variant transition-transform duration-state-change group-open:rotate-180 group-open:text-primary" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="pt-md mt-md border-t border-outline-variant">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    We hand over full documentation and train your team—or continue supporting and expanding your software with a dedicated team.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. BOOKING CALENDAR CTA -->
+      <section id="book" class="py-section bg-surface">
+        <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Tell us what you&#39;re trying to get done.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Bring the problem, the prototype, or the half-built feature. We will tell you, plainly, what it takes.
+            </p>
+          </div>
+
+          <!-- 3-Step Horizontal Icon Strip -->
+          <div class="max-w-4xl mx-auto w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-md px-sm">
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-primary text-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">calendar_today</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">1. Book a time</span>
+            </div>
+
+            <div aria-hidden="true" class="hidden md:block flex-1 h-px bg-primary/40"></div>
+
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-primary text-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">groups</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">2. Meet a senior builder &amp; architect</span>
+            </div>
+
+            <div aria-hidden="true" class="hidden md:block flex-1 h-px bg-primary/40"></div>
+
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container border border-primary text-primary">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">description</span>
+              </span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">3. Leave with 3 clear steps in writing</span>
+            </div>
+          </div>
+
+          <div class="max-w-4xl mx-auto w-full rounded-xl bg-surface-container-low border border-outline-variant p-xl grid grid-cols-1 md:grid-cols-12 gap-xl">
+            <div class="md:col-span-5 flex flex-col justify-between gap-lg border-b md:border-b-0 md:border-r border-outline-variant pb-lg md:pb-0 md:pr-lg">
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center gap-sm">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-primary text-on-primary shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase whitespace-nowrap">90 MINUTES · FREE · NO SALESPEOPLE</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">BigStep Strategy Session</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  Speak directly with senior builders who will map realistic timelines and costs for your project.
+                </p>
+              </div>
+              <div class="flex flex-col gap-sm">
+                <div class="flex items-center gap-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">90 minutes · Video Call</span>
+                </div>
+                <div class="flex items-center gap-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">public</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">US, Europe &amp; India time zones</span>
+                </div>
+                <div class="flex items-center gap-sm text-on-surface-variant">
+                  <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">verified</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm">100% free · Zero obligation</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 flex flex-col gap-lg">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Select a day &amp; time slot</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">DECEMBER 2026</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-sm">
+                <button type="button" data-day="Thu, Dec 3" class="slot-day rounded-DEFAULT bg-surface-container border border-primary p-sm text-center transition-colors duration-state-change">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">THU</div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">03</div>
+                </button>
+                <button type="button" data-day="Fri, Dec 4" class="slot-day rounded-DEFAULT bg-surface-container-lowest border border-outline-variant p-sm text-center transition-colors duration-state-change hover:border-outline">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">FRI</div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">04</div>
+                </button>
+                <button type="button" data-day="Mon, Dec 7" class="slot-day rounded-DEFAULT bg-surface-container-lowest border border-outline-variant p-sm text-center transition-colors duration-state-change hover:border-outline">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">MON</div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">07</div>
+                </button>
+                <button type="button" data-day="Tue, Dec 8" class="slot-day rounded-DEFAULT bg-surface-container-lowest border border-outline-variant p-sm text-center transition-colors duration-state-change hover:border-outline">
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">TUE</div>
+                  <div data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">08</div>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+                <button type="button" data-time="09:30 AM" class="slot-time rounded-DEFAULT bg-surface-container border border-primary py-sm px-md font-label text-label-md text-primary tabular-nums transition-colors duration-state-change">09:30 AM</button>
+                <button type="button" data-time="11:00 AM" class="slot-time rounded-DEFAULT bg-surface-container-lowest border border-outline-variant py-sm px-md font-label text-label-md text-on-surface tabular-nums transition-colors duration-state-change hover:border-primary">11:00 AM</button>
+                <button type="button" data-time="01:30 PM" class="slot-time rounded-DEFAULT bg-surface-container-lowest border border-outline-variant py-sm px-md font-label text-label-md text-on-surface tabular-nums transition-colors duration-state-change hover:border-primary">01:30 PM</button>
+                <button type="button" data-time="03:00 PM" class="slot-time rounded-DEFAULT bg-surface-container-lowest border border-outline-variant py-sm px-md font-label text-label-md text-on-surface tabular-nums transition-colors duration-state-change hover:border-primary">03:00 PM</button>
+              </div>
+
+              <div class="pt-md border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+                <span id="selected-slot-label" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Selected: Thu, Dec 3 at 09:30 AM</span>
+                <button type="button" id="confirm-booking-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm rounded-full bg-primary text-on-primary px-lg py-sm font-body text-label-lg whitespace-nowrap transition-colors duration-state-change hover:bg-primary-container">
+                  <span data-design-text-token="label-lg">Confirm Free Session</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="text-center font-body text-body-sm text-on-surface-variant">
+            Prefer email? Send your project details to <a href="mailto:hello@bigsteptech.com" class="text-primary hover:underline">hello@bigsteptech.com →</a>
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0B0E11] border-t border-[#1B222C] py-2xl">
+      <div class="max-w-7xl mx-auto px-lg flex flex-col gap-2xl">
+        <!-- Ask AI about BigStep Strip -->
+        <div class="pb-xl border-b border-[#1B222C] flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-[#F8FAFC]">Ask AI about BigStep</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1]">Verify our track record in your favorite AI assistant:</span>
+          </div>
+          <div class="flex items-center gap-sm">
+            <a href="https://chatgpt.com/?q=Tell+me+about+BigStep+Technologies+software+and+AI+engineering" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about BigStep" title="ChatGPT" class="w-10 h-10 rounded-[10px] bg-[#11161D] border border-[#242D38] inline-flex items-center justify-center text-[#CBD5E1] hover:border-[#38D6FF] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a4.5 4.5 0 0 1 3.9 2.25l3.1 1.8a4.5 4.5 0 0 1 1.65 6.15 4.5 4.5 0 0 1-1.65 6.15l-3.1 1.8a4.5 4.5 0 0 1-7.8 0l-3.1-1.8a4.5 4.5 0 0 1-1.65-6.15A4.5 4.5 0 0 1 5 7.05l3.1-1.8A4.5 4.5 0 0 1 12 3z"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+            </a>
+            <a href="https://claude.ai/new?q=Tell+me+about+BigStep+Technologies+software+and+AI+engineering" target="_blank" rel="noopener noreferrer" aria-label="Ask Claude about BigStep" title="Claude" class="w-10 h-10 rounded-[10px] bg-[#11161D] border border-[#242D38] inline-flex items-center justify-center text-[#CBD5E1] hover:border-[#38D6FF] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"></path>
+              </svg>
+            </a>
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="Ask Google Gemini about BigStep" title="Google Gemini" class="w-10 h-10 rounded-[10px] bg-[#11161D] border border-[#242D38] inline-flex items-center justify-center text-[#CBD5E1] hover:border-[#38D6FF] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
+                <path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"></path>
+              </svg>
+            </a>
+            <a href="https://www.perplexity.ai/search?q=BigStep+Technologies+software+and+AI+engineering" target="_blank" rel="noopener noreferrer" aria-label="Ask Perplexity about BigStep" title="Perplexity" class="w-10 h-10 rounded-[10px] bg-[#11161D] border border-[#242D38] inline-flex items-center justify-center text-[#CBD5E1] hover:border-[#38D6FF] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v18M6 7l6 5 6-5M6 17l6-5 6 5M4 12h16"></path>
+              </svg>
+            </a>
+            <a href="https://grok.com/" target="_blank" rel="noopener noreferrer" aria-label="Ask Grok about BigStep" title="Grok" class="w-10 h-10 rounded-[10px] bg-[#11161D] border border-[#242D38] inline-flex items-center justify-center text-[#CBD5E1] hover:border-[#38D6FF] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF]">
+              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M7 17L17 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Main Footer Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-xl">
+          <div class="md:col-span-4 flex flex-col gap-md">
+            <a href="#top" class="inline-flex items-center gap-sm w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">
+              <svg viewBox="0 0 28 24" class="w-7 h-6 shrink-0" fill="none" aria-hidden="true">
+                <path d="M2 5.5L10.5 2L19 5.5L10.5 9L2 5.5Z" fill="#38D6FF"></path>
+                <path d="M2 5.5V14.5L10.5 18V9L2 5.5Z" fill="#38D6FF" fill-opacity="0.7"></path>
+                <path d="M10.5 9V18L19 14.5V5.5L10.5 9Z" fill="#FFFFFF" fill-opacity="0.9"></path>
+                <path d="M9 14.5L17.5 11L26 14.5L17.5 18L9 14.5Z" fill="#38D6FF" fill-opacity="0.45"></path>
+                <path d="M17.5 18V22L26 18.5V14.5L17.5 18Z" fill="#38D6FF"></path>
+              </svg>
+              <span data-design-text-token="title-md" class="font-headline text-title-md font-bold text-white lowercase tracking-tight">bigstep</span>
+            </a>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] max-w-xs">
+              Custom software and AI automation built by 180+ full-time engineers.
+            </p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8]">
+              Gurugram · Bengaluru · Austin · <a href="mailto:hello@bigsteptech.com" class="hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">hello@bigsteptech.com</a>
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase">WHAT WE BUILD</span>
+            <a href="#practices" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Custom AI Tools</a>
+            <a href="#practices" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Cloud &amp; Security</a>
+            <a href="#practices" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Web &amp; Mobile Apps</a>
+            <a href="#practices" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Dedicated Teams</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase">PACKAGES</span>
+            <a href="#sprints" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Free Reliability Session</a>
+            <a href="#sprints" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">AI Reliability Audit</a>
+            <a href="#sprints" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">AI Feature Sprint</a>
+            <a href="#sprints" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Eval Harness &amp; Cloud Setup</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-[#94A3B8] uppercase">COMPANY</span>
+            <a href="#outcomes" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Case Studies</a>
+            <a href="#insights" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">Engineering Guides</a>
+            <a href="#faq" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">FAQ</a>
+            <a href="#methodology" data-design-text-token="body-sm" class="font-body text-body-sm text-[#CBD5E1] hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm w-fit">About &amp; Leadership</a>
+          </div>
+        </div>
+
+        <!-- Bottom Legal Bar -->
+        <div class="pt-lg border-t border-[#1B222C] flex flex-col sm:flex-row items-center justify-between gap-md">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-[#94A3B8]">© 2026 BigStep Technologies</span>
+          <div class="flex items-center gap-sm font-body text-body-sm text-[#94A3B8]">
+            <a href="#top" data-design-text-token="body-sm" class="hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">Security &amp; SOC2</a>
+            <span aria-hidden="true">·</span>
+            <a href="#top" data-design-text-token="body-sm" class="hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">Privacy Policy</a>
+            <span aria-hidden="true">·</span>
+            <a href="#top" data-design-text-token="body-sm" class="hover:text-[#38D6FF] transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#38D6FF] rounded-sm">Terms &amp; Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.practice-tab');
+      var panels = document.querySelectorAll('.practice-panel');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-practice-tab');
+          tabs.forEach(function (t) {
+            var isTarget = t === tab;
+            t.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+            t.classList.toggle('bg-surface-container', isTarget);
+            t.classList.toggle('border-primary', isTarget);
+            t.classList.toggle('bg-surface-container-low', !isTarget);
+            t.classList.toggle('border-outline-variant', !isTarget);
+            var icon = t.querySelector('.material-symbols-outlined');
+            if (icon) {
+              icon.classList.toggle('text-primary', isTarget);
+              icon.classList.toggle('text-outline', !isTarget);
+            }
+          });
+          panels.forEach(function (p) {
+            var match = p.id === 'practice-panel-' + target;
+            p.classList.toggle('hidden', !match);
+            p.classList.toggle('flex', match);
+          });
+        });
+      });
+
+      var selectedDay = 'Thu, Dec 3';
+      var selectedTime = '09:30 AM';
+      var slotLabel = document.getElementById('selected-slot-label');
+
+      function updateSlotLabel() {
+        if (slotLabel) {
+          slotLabel.textContent = 'Selected: ' + selectedDay + ' at ' + selectedTime;
+        }
+      }
+
+      document.querySelectorAll('.slot-day').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedDay = btn.getAttribute('data-day');
+          document.querySelectorAll('.slot-day').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-surface-container', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('bg-surface-container-lowest', !active);
+            b.classList.toggle('border-outline-variant', !active);
+          });
+          updateSlotLabel();
+        });
+      });
+
+      document.querySelectorAll('.slot-time').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedTime = btn.getAttribute('data-time');
+          document.querySelectorAll('.slot-time').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('bg-surface-container', active);
+            b.classList.toggle('border-primary', active);
+            b.classList.toggle('text-primary', active);
+            b.classList.toggle('bg-surface-container-lowest', !active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('text-on-surface', !active);
+          });
+          updateSlotLabel();
+        });
+      });
+
+      var confirmBtn = document.getElementById('confirm-booking-btn');
+      if (confirmBtn) {
+        confirmBtn.addEventListener('click', function () {
+          var span = confirmBtn.querySelector('span');
+          if (span) {
+            span.textContent = 'Session Requested (' + selectedDay + ')';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
